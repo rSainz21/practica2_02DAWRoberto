@@ -1,12 +1,13 @@
 #!/bin/bash
-if which apache2 &> /dev/null; then
+
+if dpkg -s apache2 &> /dev/null; then
     echo "Apache ya está instalado."
 else
     apt-get update
-    apt-get install -y apache2
-    echo "Apache instalado correctamente."
-    
+    if apt-get install -y apache2; then
+        echo "Apache se ha instalado correctamente."
+    else
+        echo "Error: no se ha podido instalar Apache."
+        exit 1
+    fi
 fi
-    systemctl is-active apache2
-    systemctl is-enabled apache2
-
